@@ -2,6 +2,7 @@ import time
 import sys
 # plagiarize myself
 from utils import FAST_CLEAR, center_text, GREEN, RESET, get_terminal_width
+from InquirerPy import inquirer
 
 class Node:
     def __init__(self, val):
@@ -142,29 +143,33 @@ if __name__ == "__main__":
     tree_root = build_level_order_tree(plaintext)
     
     # 2. Animate the Construction
-    animate_tree_reveal(tree_root, delay=0.4)
+    animate_tree_reveal(tree_root, delay=0.21)
     
-    # 3. Present the interactive menu
-    terminal_width = get_terminal_width()
-    print("\n" + center_text("Select an Encryption Key (Traversal Method):", terminal_width))
-    print(center_text("[1] In-Order   (Left, Root, Right)", terminal_width))
-    print(center_text("[2] Pre-Order  (Root, Left, Right)", terminal_width))
-    print(center_text("[3] Post-Order (Left, Right, Root)", terminal_width))
+    # 3. Pyinquirer menu    
+    print("\n") 
     
-    choice = input("\nChoose 1, 2, or 3: ").strip()
-    
-    # 4. Route the choice to the correct sequence
-    if choice == "1":
-        seq = get_in_order_sequence(tree_root)
-        animate_traversal(tree_root, seq, "In-Order", delay=0.8)
-    elif choice == "2":
-        seq = get_pre_order_sequence(tree_root)
-        animate_traversal(tree_root, seq, "Pre-Order", delay=0.8)
-    elif choice == "3":
-        seq = get_post_order_sequence(tree_root)
-        animate_traversal(tree_root, seq, "Post-Order", delay=0.8)
-    else:
-        print(center_text("Invalid choice, defaulting to In-Order...", terminal_width))
-        time.sleep(1)
-        seq = get_in_order_sequence(tree_root)
-        animate_traversal(tree_root, seq, "In-Order", delay=0.8)
+    while True:
+        choice = inquirer.select(
+        message="Select an Encryption Key (Traversal Method):",
+        choices=[
+            "In-Order   (Left, Root, Right)",
+            "Pre-Order  (Root, Left, Right)",
+            "Post-Order (Left, Right, Root)",
+            "QUIT"
+        ],
+        default="In-Order   (Left, Root, Right)"
+        ).execute()
+
+        # 4. Route the choice to the correct sequence
+        if "In-Order" in choice:
+            seq = get_in_order_sequence(tree_root)
+            animate_traversal(tree_root, seq, "In-Order", delay=0.34)
+        elif "Pre-Order" in choice:
+            seq = get_pre_order_sequence(tree_root)
+            animate_traversal(tree_root, seq, "Pre-Order", delay=0.34)
+        elif "Post-Order" in choice:
+            seq = get_post_order_sequence(tree_root)
+            animate_traversal(tree_root, seq, "Post-Order", delay=0.34)
+        elif "QUIT" in choice:
+            print("Exiting...")
+            break
